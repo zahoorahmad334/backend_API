@@ -94,7 +94,7 @@ orderRouter.delete('/api/orders/:id', async (req, res) => {
 }); 
 
 // Get route for fetching orders by vendor ID
-orderRouter.get('/api/orders/vendors:vendorId', async (req, res) => {
+orderRouter.get('/api/orders/:vendorId', async (req, res) => {
     try {
         // Extract the vendorId from the request parameters
         const {vendorId} = req.params;
@@ -102,7 +102,7 @@ orderRouter.get('/api/orders/vendors:vendorId', async (req, res) => {
         const orders = await Order.find({vendorId});
         // if no order are found, return a 404 status with a message
         if (orders.length == 0) {
-            return res.status(404).json({msg: "No Order are found for this vendors"});
+            return res.status(404).json({msg: "No Order are found for this buyer"});
         }
         // if order are found, return them with a 200 status code
         return res.status(200).json(orders); 
@@ -112,4 +112,9 @@ orderRouter.get('/api/orders/vendors:vendorId', async (req, res) => {
     }
 });
 
+
+
 module.exports = orderRouter;
+
+
+
